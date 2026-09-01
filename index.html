@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2D6 Gridiron Tactical Football</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>2D6 Gridiron</h1>
+
+  <div class="card" id="setup-panel">
+    <h3>Select Game Mode</h3>
+    <div class="btn-group">
+      <button onclick="startGame('2P')">2 Players (Hotseat)</button>
+      <button onclick="startGame('1P')" class="secondary">1 Player vs Automaton</button>
+    </div>
+  </div>
+
+  <div class="card" id="game-panel" style="display:none;">
+    <div class="scoreboard">
+      <div class="score-box">
+        <div id="home-name">HOME</div>
+        <div class="score-num" id="home-score">0</div>
+        <small>Plays Left: <span id="home-plays">2</span></small>
+      </div>
+      <div>
+        <div>QTR <span id="qtr-num">1</span>/4</div>
+      </div>
+      <div class="score-box">
+        <div id="away-name">AWAY</div>
+        <div class="score-num" id="away-score">0</div>
+        <small>Plays Left: <span id="away-plays">2</span></small>
+      </div>
+    </div>
+
+    <div class="field-status" id="down-status">1st & 10 at Own 20</div>
+    <div class="field-visual">
+      <div class="ball-marker" id="ball-marker" style="left: 20%;"></div>
+    </div>
+
+    <div class="dice-stage">
+      <div class="die-box">
+        <div class="die" id="die1">⚀</div>
+        <div class="die-label">Die 1</div>
+      </div>
+      <div class="die-box">
+        <div class="die" id="die2">⚀</div>
+        <div class="die-label">Die 2</div>
+      </div>
+      
+      <div class="sum-badge" id="dice-sum">Diff: 0</div>
+
+      <div class="die-box">
+        <div class="die yellow" id="die-yellow">⚀</div>
+        <div class="die-label">Flag Die</div>
+      </div>
+    </div>
+
+    <div id="action-controls">
+      <div id="kickoff-controls" style="display:none;">
+        <button id="btn-kickoff" onclick="triggerKickoff()">Roll Kickoff Return (2D6 + 15)</button>
+      </div>
+
+      <div id="pat-controls" style="display:none;" class="btn-group">
+        <button onclick="triggerPATChoice('1PT')">1-PT Extra Kick (Sum ≥ 4)</button>
+        <button onclick="triggerPATChoice('2PT')" class="warn-btn">2-PT Conversion Try</button>
+      </div>
+
+      <div id="play-controls" class="btn-group" style="display:none;">
+        <button class="action-btn" onclick="triggerPlay('RUN')">Run Play</button>
+        <button class="action-btn" onclick="triggerPlay('SHORT')">Short Pass (≥ 6)</button>
+        <button class="action-btn" onclick="triggerPlay('LONG')">Long Pass (a × b ≥ 13)</button>
+        <button class="action-btn warn-btn" id="fg-btn" onclick="triggerFG()">Field Goal</button>
+        <button class="action-btn secondary" id="punt-btn" onclick="triggerPunt()">Punt</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Play Log</h3>
+    <div id="log"></div>
+  </div>
+
+  <script src="app.js"></script>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+  <h1 style="margin-bottom: 0;">2D6 Gridiron</h1>
+  <button type="button" class="rules-toggle-btn" onclick="openRules()">? Rules</button>
+</div>
+
+<div id="rules-modal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeRules()">&times;</span>
+    <h2 style="color: #74c480; margin-bottom: 12px; font-size: 1.3rem;">2D6 Gridiron Rules</h2>
+    
+    <div class="rules-body">
+      <p style="font-size: 0.85rem; margin-bottom: 12px; color: #d1e3d5;">
+        Score points across 4 quarters using tactical dice calculations and special team choices.
+      </p>
+
+      <h4>Offensive Plays</h4>
+      <ul>
+        <li><strong>Run Play:</strong> Gain = Difference (|D1 - D2|).<br>• <em>Double 6s:</em> Breakaway! (6 + Bonus D6).<br>• <em>Doubles:</em> Stuffed (-2 yards).</li>
+        <li><strong>Short Pass:</strong> Sum (D1 + D2) ≥ 6 to complete (gain = Sum).<br>• <em>Double 6s:</em> Explosive Pass (12 + Bonus D6).<br>• <em>Double 1s:</em> Interception!<br>• <em>Double 2s:</em> Sacked (-5 yards).</li>
+        <li><strong>Long Pass:</strong> Product (D1 × D2) ≥ 13 to complete (gain = Product).<br>• <em>Double 1s / Double 2s:</em> Interception!<br>• <em>Roll [1,2] or [2,1]:</em> Sacked (-5 yards).</li>
+      </ul>
+
+      <h4>4th Down Options</h4>
+      <ul>
+        <li><strong>Punt:</strong> Distance = (Sum × 4) + 10 yards.</li>
+        <li><strong>Field Goal:</strong> Target sum varies by distance to goal: Short (≥4), Medium (≥5), Long (≥7), Extreme (≥9).</li>
+      </ul>
+
+      <h4>Special Rules & Scoring</h4>
+      <ul>
+        <li><strong>Yellow Flag Die:</strong> Rolling a 1 triggers a penalty! Even sum = Offense penalty; Odd sum = Defense penalty.</li>
+        <li><strong>Touchdown (6 pts):</strong> Attempt a 1-PT Kick (Sum ≥ 4) or 2-PT Conversion (run/pass for ≥ 2 yards).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
