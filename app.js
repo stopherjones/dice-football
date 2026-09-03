@@ -29,7 +29,8 @@ function getFGTargetInfo() {
   if (dist <= 20) return { target: 4, label: 'Short (≥ 4)' };
   if (dist <= 34) return { target: 5, label: 'Medium (≥ 5)' };
   if (dist <= 45) return { target: 7, label: 'Long (≥ 7)' };
-  return { target: 9, label: 'Extreme (≥ 9)' };
+  if (dist <= 65) return { target: 9, label: 'Extreme (≥ 9)' };
+  return { target: null, label: 'Out of Range' };
 }
 
 function getBadgeText(d1, d2, playType) {
@@ -210,7 +211,8 @@ function executePuntLogic(d1, d2, yellowDie) {
 }
 
 function triggerFG() {
-  if (state.gameOver || state.needsKickoff || state.needsPAT || state.down !== 4 || state.isRolling) return;
+  const fgInfo = getFGTargetInfo();
+  if (state.gameOver || state.needsKickoff || state.needsPAT || state.down !== 4 || state.isRolling || fgInfo.target === null) return;
 
   const d1 = rollD6();
   const d2 = rollD6();
@@ -243,7 +245,10 @@ function executeFGLogic(d1, d2, yellowDie) {
     return;
   }
 
-  if (d1 === 1 && d2 === 1) {
+  if (fgInfo.target === null) {
+    log(`<span class="loss-text">FIELD GOAL MISSED!</span> Kick from ${getDistToGoal()} yards is Out of Range (> 65 yds). Turnover at spot.`);
+    switchPossession(false);
+  } else if (d1 === 1 && d2 === 1) {
     log(`<span class="loss-text">BLOCKED FIELD GOAL on Double 1s! Turnover at spot.</span>`);
     switchPossession(false);
   } else if (sum >= fgInfo.target) {
@@ -359,11 +364,11 @@ function executePlayLogic(playType, d1, d2, yellowDie) {
         desc = `<b>EXPLOSIVE SHORT PASS!</b> Double 6s + Bonus D6 [${bonusD6}]: Gained ${yardsGained} yards!`;
       } else {
         const sum = d1 + d2;
-        if (sum >= 6) {
+        if (sum >= 7) {
           yardsGained = sum;
           desc = `Short Pass Completed [${d1},${d2}]: Gained ${yardsGained} yards.`;
         } else {
-          desc = `Short Pass Incomplete [${d1},${d2}] (Sum ${sum} < 6). 0 yards.`;
+          desc = `Short Pass Incomplete [${d1},${d2}] (Sum ${sum} < 7). 0 yards.`;
         }
       }
     } 
@@ -538,10 +543,13 @@ function updateUI() {
   }
 
   const fgInfo = getFGTargetInfo();
-  document.getElementById('fg-btn').innerText = `Field Goal (${fgInfo.label})`;
+  const fgBtn = document.getElementById('fg-btn');
+  fgBtn.innerText = `Field Goal (${fgInfo.label})`;
 
   const isFourthDown = (state.down === 4);
-  document.getElementById('fg-btn').style.display = isFourthDown ? 'inline-block' : 'none';
+  fgBtn.style.display = isFourthDown ? 'inline-block' : 'none';
+  fgBtn.disabled = (fgInfo.target === null);
+
   document.getElementById('punt-btn').style.display = isFourthDown ? 'inline-block' : 'none';
 
   const isAutoTurn = (state.mode === '1P' && state.possession === 'Away');

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2D6 Gridiron Tactical Football</title>
+  <title>Dice Football</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <h1>2D6 Gridiron</h1>
+  <h1>Dice Football</h1>
 
   <div class="card" id="setup-panel">
     <h3>Select Game Mode</h3>
@@ -70,7 +70,7 @@
 
       <div id="play-controls" class="btn-group" style="display:none;">
         <button class="action-btn" onclick="triggerPlay('RUN')">Run Play</button>
-        <button class="action-btn" onclick="triggerPlay('SHORT')">Short Pass (≥ 6)</button>
+        <button class="action-btn" onclick="triggerPlay('SHORT')">Short Pass (≥ 7)</button>
         <button class="action-btn" onclick="triggerPlay('LONG')">Long Pass (a × b ≥ 13)</button>
         <button class="action-btn warn-btn" id="fg-btn" onclick="triggerFG()">Field Goal</button>
         <button class="action-btn secondary" id="punt-btn" onclick="triggerPunt()">Punt</button>
@@ -86,14 +86,14 @@
   <script src="app.js"></script>
 
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-  <h1 style="margin-bottom: 0;">2D6 Gridiron</h1>
+  <h1 style="margin-bottom: 0;">Dice Football</h1>
   <button type="button" class="rules-toggle-btn" onclick="openRules()">? Rules</button>
 </div>
 
 <div id="rules-modal" class="modal">
   <div class="modal-content">
     <span class="close-btn" onclick="closeRules()">&times;</span>
-    <h2 style="color: #74c480; margin-bottom: 12px; font-size: 1.3rem;">2D6 Gridiron Rules</h2>
+    <h2 style="color: #74c480; margin-bottom: 12px; font-size: 1.3rem;">Dice Football Rules</h2>
     
     <div class="rules-body">
       <p style="font-size: 0.85rem; margin-bottom: 12px; color: #d1e3d5;">
@@ -103,7 +103,7 @@
       <h4>Offensive Plays</h4>
       <ul>
         <li><strong>Run Play:</strong> Gain = Difference (|D1 - D2|).<br>• <em>Double 6s:</em> Breakaway! (6 + Bonus D6).<br>• <em>Doubles:</em> Stuffed (-2 yards).</li>
-        <li><strong>Short Pass:</strong> Sum (D1 + D2) ≥ 6 to complete (gain = Sum).<br>• <em>Double 6s:</em> Explosive Pass (12 + Bonus D6).<br>• <em>Double 1s:</em> Interception!<br>• <em>Double 2s:</em> Sacked (-5 yards).</li>
+        <li><strong>Short Pass:</strong> Sum (D1 + D2) ≥ 7 to complete (gain = Sum).<br>• <em>Double 6s:</em> Explosive Pass (12 + Bonus D6).<br>• <em>Double 1s:</em> Interception!<br>• <em>Double 2s:</em> Sacked (-5 yards).</li>
         <li><strong>Long Pass:</strong> Product (D1 × D2) ≥ 13 to complete (gain = Product).<br>• <em>Double 1s / Double 2s:</em> Interception!<br>• <em>Roll [1,2] or [2,1]:</em> Sacked (-5 yards).</li>
       </ul>
 
@@ -121,6 +121,10 @@
     </div>
   </div>
 </div>
+
+<footer>
+        <p>Open-source personal web project built by me, Chris Jones (stopherjones). For more information, see <a href="https://stopherjones.github.io/about.html">About Me</a></p>
+</footer>
 
 </body>
 </html>
